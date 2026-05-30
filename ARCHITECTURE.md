@@ -27,7 +27,7 @@ piano-adapter/
 ├── ARCHITECTURE.md              # This file
 ├── DECISIONS.md
 ├── SPEC_v1.md
-├── RULES.md
+├── AI_CONTEXT.md              # project rules + AI entry point
 ├── requirements.txt
 └── .env.example
 ```

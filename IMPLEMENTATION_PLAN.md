@@ -126,7 +126,7 @@ piano-adapter/
 ├── DECISIONS.md
 ├── IMPLEMENTATION_PLAN.md       # this file
 ├── SPEC_v1.md
-├── RULES.md
+├── AI_CONTEXT.md                 # includes project rules (was RULES.md)
 ├── requirements.txt
 ├── .env.example
 └── .gitignore
@@ -140,7 +140,7 @@ piano-adapter/
 2. **Provider abstraction** — LLM client layer is swappable; model name changes require only config edits
 3. **Fail gracefully** — retry x2, then continue/skip; never crash the whole pipeline for one level
 4. **Anatomical validation** — fingering post-processor checks real human hand constraints
-5. **Commit after every phase** — per RULES.md
+5. **Commit after every phase** — per project rules in AI_CONTEXT.md
 6. **Keep memory files accurate** — update ARCHITECTURE.md, DECISIONS.md when structure changes
 
 ---
