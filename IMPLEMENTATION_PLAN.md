@@ -52,7 +52,7 @@
 - [ ] Export: MusicXML + MIDI
 
 ### Phase 3 — Agent 1: Vision (`agents/vision.py`)
-- [ ] PDF → images via `pdf2image`
+- [x] PDF → images via `PyMuPDF` (pure Python, no system deps)
 - [ ] Batch pages in groups of ≤8 (Mistral limit)
 - [ ] Call Mistral Vision API, ordered page processing
 - [ ] Merge batch results into single JSON

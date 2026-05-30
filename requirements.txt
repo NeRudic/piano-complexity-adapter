@@ -7,8 +7,8 @@ pydantic>=2.13,<3
 # Music notation processing
 music21>=10.3,<11
 
-# PDF processing (requires poppler system dependency)
-pdf2image>=1.17,<2
+# PDF processing (pure Python, no system deps)
+PyMuPDF>=1.25,<2
 
 # Environment management
 python-dotenv>=1.2,<2

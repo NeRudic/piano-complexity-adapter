@@ -38,7 +38,7 @@ piano-adapter/
 PDF (sheet music)
   ↓
 [Agent 1: Vision] Mistral Vision (mistral-large)
-  → PDF → images (pdf2image, ≤8 per batch)
+  → PDF → images (PyMuPDF, ≤8 per batch)
   → batch → structured JSON Score
   → logs/agent_vision.log
   ↓

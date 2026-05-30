@@ -22,9 +22,10 @@ import re
 from pathlib import Path
 from typing import List
 
+import fitz  # PyMuPDF — pure Python, no system deps
 from mistralai.client import Mistral
-from pdf2image import convert_from_path
 from PIL.Image import Image
+from PIL.Image import frombytes as pil_from_bytes
 
 from config.settings import (
     MISTRAL_API_KEY,
@@ -59,6 +60,9 @@ def pdf_to_images(pdf_path: Path, dpi: int = 200) -> List[Image]:
     """
     Convert a PDF file to a list of PIL Images, one per page.
 
+    Uses PyMuPDF (fitz) — pure Python library, no poppler or other
+    system dependencies needed.
+
     Args:
         pdf_path: Path to the PDF file.
         dpi: Resolution for rendering. 200 DPI is a good balance between
@@ -68,7 +72,20 @@ def pdf_to_images(pdf_path: Path, dpi: int = 200) -> List[Image]:
         List of PIL Image objects, ordered by page number.
     """
     logger.info(f"Converting PDF to images: {pdf_path}")
-    images = convert_from_path(str(pdf_path), dpi=dpi)
+
+    doc = fitz.open(str(pdf_path))
+    zoom = dpi / 72.0  # PyMuPDF default is 72 DPI; zoom to reach target DPI
+    matrix = fitz.Matrix(zoom, zoom)
+
+    images: List[Image] = []
+    for page_num in range(len(doc)):
+        page = doc[page_num]
+        pix = page.get_pixmap(matrix=matrix)
+        # Convert PyMuPDF pixmap (RGB bytes) → PIL Image
+        img = pil_from_bytes("RGB", (pix.width, pix.height), pix.samples)
+        images.append(img)
+
+    doc.close()
     logger.info(f"PDF converted: {len(images)} pages at {dpi} DPI")
     return images
 

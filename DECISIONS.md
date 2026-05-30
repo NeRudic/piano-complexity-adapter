@@ -60,6 +60,16 @@ Format: date, decision, rationale, rejected alternative.
 
 ---
 
+## [2026-05-30] PyMuPDF вместо pdf2image для рендеринга PDF
+
+**Решение:** Использовать PyMuPDF (fitz) для PDF → изображения вместо pdf2image.
+
+**Почему:** PyMuPDF — чистый Python, не требует системных зависимостей (poppler). На Windows установка poppler нетривиальна. PyMuPDF рендерит через встроенный движок MuPDF, качество сопоставимое.
+
+**Альтернатива:** pdf2image (требует poppler), pypdfium2 (тоже без системных зависимостей, но менее распространён).
+
+---
+
 ## [2026-05-30] Graceful degradation на уровне адаптеров
 
 **Решение:** Если один адаптер (Easy/Medium/Hard) падает после всех retry, остальные продолжают работу. Pipeline завершается с частичным успехом.
