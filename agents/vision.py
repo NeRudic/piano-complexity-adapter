@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 from typing import List
 
-from mistralai import Mistral
+from mistralai.client import Mistral
 from pdf2image import convert_from_path
 from PIL.Image import Image
 

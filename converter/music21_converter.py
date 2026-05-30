@@ -42,20 +42,73 @@ _DYNAMIC_VELOCITY: dict[str, int] = {
 
 # ─── Articulation mapping ────────────────────────────────────────────────────
 def _apply_articulation(m21_note: m21.note.Note, articulation: str) -> None:
-    """Apply articulation marking to a music21 Note object."""
-    art_map = {
+    """
+    Apply articulation marking to a music21 Note object.
+
+    Uses Standard music21 articulations + expressions for fermata.
+    """
+    # Ferata lives in music21.expressions, not articulations
+    if articulation == "fermata":
+        m21_note.expressions.append(m21.expressions.Fermata())
+        return
+
+    # Map our articulation names to music21 articulation classes
+    art_map: dict[str, type] = {
         "staccato": m21.articulations.Staccato,
         "tenuto":   m21.articulations.Tenuto,
         "accent":   m21.articulations.Accent,
-        "marcato":  m21.articulations.Marcato,
-        "fermata":  m21.articulations.Fermata,
-        # legato is the default — no explicit articulation
+        "marcato":  m21.articulations.StrongAccent,  # marcato ≈ strong accent
     }
+    # legato is the default — no explicit articulation needed
     if articulation == "legato":
-        return  # default, no marking needed
+        return
     art_cls = art_map.get(articulation)
     if art_cls:
         m21_note.articulations.append(art_cls())
+
+
+# ─── Key Signature Helper ────────────────────────────────────────────────────
+
+def _make_key_signature(key_str: str) -> m21.key.KeySignature:
+    """
+    Parse a key signature string like "C major", "E-flat major", "F# minor"
+    and return a music21 KeySignature object.
+
+    Uses music21's key.Key which expects tonic like 'E-' (not 'Eb' or 'E-flat').
+    """
+    import re
+
+    key_str = key_str.strip()
+
+    # Normalize: "E-flat" → "Eb", "E flat" → "Eb"
+    normalized = key_str.replace("-flat", "b").replace(" flat", "b")
+    normalized = normalized.replace("-sharp", "#").replace(" sharp", "#")
+    # Capitalize: "eb major" → "Eb major"
+    normalized = normalized[0].upper() + normalized[1:]
+
+    # Match tonic + mode: "Eb major", "F# minor", "C major"
+    match = re.match(r"^([A-G][#b]?)\s+(major|minor)$", normalized)
+    if match:
+        tonic = match.group(1)
+        mode = match.group(2)
+        # music21 uses '-' for flats
+        tonic_m21 = tonic.replace("b", "-")
+        try:
+            m21_key = m21.key.Key(tonic_m21, mode)
+            return m21.key.KeySignature(m21_key.sharps)
+        except Exception:
+            pass  # fall through to default
+
+    # Fallback: try just the tonic string
+    try:
+        tonic_simple = normalized.split()[0].replace("b", "-")
+        m21_key = m21.key.Key(tonic_simple)
+        return m21.key.KeySignature(m21_key.sharps)
+    except Exception:
+        pass
+
+    # Ultimate fallback: C major (0 sharps)
+    return m21.key.KeySignature(0)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -166,9 +219,7 @@ def json_to_score(score: Score) -> m21.stream.Score:
 
     # Time and key signature (applied to first part)
     ts = m21.meter.TimeSignature(meta.time_signature)
-    ks = m21.key.KeySignature(
-        m21.key.Key(meta.key_signature).sharps
-    )
+    ks = _make_key_signature(meta.key_signature)
 
     # Convert each track → Part
     for track in score.tracks:
