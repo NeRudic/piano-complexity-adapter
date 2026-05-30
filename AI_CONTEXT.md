@@ -50,7 +50,6 @@ Hard — with generated fingering annotations. Output: MusicXML + MIDI files.
 1. Read `ARCHITECTURE.md` — structure, pipeline, JSON schema.
 2. Read `DECISIONS.md` — key architectural decisions and rationale.
 3. Read the last 10 git commits: `git log --oneline -10`.
-4. Read `IMPLEMENTATION_PLAN.md` — tracks progress across phases.
 
 ## Entry points
 
@@ -64,4 +63,3 @@ Hard — with generated fingering annotations. Output: MusicXML + MIDI files.
 - `ARCHITECTURE.md` — full structure + pipeline + JSON schema
 - `DECISIONS.md` — decisions log
 - `SPEC_v1.md` — original specification
-- `IMPLEMENTATION_PLAN.md` — implementation progress tracker

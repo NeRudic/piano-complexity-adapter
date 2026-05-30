@@ -22,7 +22,6 @@ piano-adapter/
 │   └── prompts.py               # All LLM prompts
 ├── logs/                        # Per-agent log files
 ├── output/                      # Generated MusicXML + MIDI
-├── IMPLEMENTATION_PLAN.md
 ├── AI_CONTEXT.md
 ├── ARCHITECTURE.md              # This file
 ├── DECISIONS.md
