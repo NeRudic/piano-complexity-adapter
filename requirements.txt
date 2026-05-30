@@ -1,0 +1,24 @@
+# Piano Complexity Adapter — Dependencies
+# Pinned versions as of 2026-05-30
+
+# Data validation
+pydantic>=2.13,<3
+
+# Music notation processing
+music21>=10.3,<11
+
+# PDF processing (requires poppler system dependency)
+pdf2image>=1.17,<2
+
+# Environment management
+python-dotenv>=1.2,<2
+
+# Mistral Vision API (model: mistral-large)
+mistralai>=2.4,<3
+
+# OpenAI-compatible SDK (used for DeepSeek via OpenAI-compatible endpoint)
+openai>=2.38,<3
+
+# Async support
+asyncio>=3.4
+aiohttp>=3.9,<4

@@ -22,4 +22,6 @@ Thumbs.db
 
 # Project
 logs/*.log
-output/
+output/*
+!output/.gitkeep
+!logs/.gitkeep
